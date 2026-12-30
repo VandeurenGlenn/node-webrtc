@@ -452,7 +452,7 @@ jobs:
           path: .webrtc-prebuilt/
           if-no-files-found: error
           include-hidden-files: true
-          retention-days: 30
+          retention-days: 7
 
       - name: Smoke load addon
         if: matrix.cross_compile != true
@@ -641,6 +641,7 @@ jobs:
           name: wrtc-${{ matrix.artifact_os || runner.os }}-${{ matrix.artifact_arch || runner.arch }}
           path: build/stage/**/*.tar.gz
           if-no-files-found: error
+          retention-days: 7
 
       - name: Preserve content-addressed native addon
         if: matrix.cross_compile != true
@@ -649,7 +650,7 @@ jobs:
           name: ${{ steps.native-addon.outputs.name }}
           path: build/stage/**/*.tar.gz
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
 
   linux-arm64-validation:
     name: ubuntu-24.04-arm / node 26
@@ -712,7 +713,7 @@ jobs:
           name: ${{ steps.native-addon-cache.outputs.name }}
           path: arm64-addon/**/*.tar.gz
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
 
       - name: Restore build Node.js
         if: needs.changes.outputs.performance == 'true'
@@ -880,7 +881,7 @@ jobs:
           name: linux-datachannel-performance-profile
           path: performance-profile
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 7
 
   implementation-benchmarks:
     name: Compare Node WebRTC implementations
